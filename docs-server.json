@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dev-operar-ai/gajo-docs",
+  "title": "Gajo API docs",
+  "description": "Documentación oficial para integrar el catálogo y pedidos de Gajo.",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.gajoverduleria.com/docs",
+  "repository": {
+    "url": "https://github.com/dev-operar-ai/gajo-agent-skills",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.gajoverduleria.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.gajoverduleria.com/docs/mcp"
+    }
+  ]
+}

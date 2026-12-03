@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dev-operar-ai/gajo",
+  "title": "Gajo Verdulería — pedidos",
+  "description": "Catálogo, cotización y preparación de pedidos de verdulería en Mendoza.",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.gajoverduleria.com/docs",
+  "repository": {
+    "url": "https://github.com/dev-operar-ai/gajo-agent-skills",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.gajoverduleria.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.gajoverduleria.com/mcp"
+    }
+  ]
+}

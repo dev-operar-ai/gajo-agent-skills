@@ -1,0 +1,29 @@
+name: Publish Gajo MCP Registry entries
+on:
+  push:
+    branches: [main]
+    paths: [server.json, docs-server.json, .github/workflows/publish-mcp.yml]
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install official publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz -o mcp-publisher_linux_amd64.tar.gz
+          echo 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  mcp-publisher_linux_amd64.tar.gz' | sha256sum --check
+          tar -xzf mcp-publisher_linux_amd64.tar.gz mcp-publisher
+      - name: Validate metadata
+        run: |
+          ./mcp-publisher validate server.json
+          ./mcp-publisher validate docs-server.json
+      - name: Authenticate with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish product and documentation servers
+        run: |
+          ./mcp-publisher publish server.json
+          ./mcp-publisher publish docs-server.json
