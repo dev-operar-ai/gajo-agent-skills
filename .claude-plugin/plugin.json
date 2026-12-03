@@ -1,0 +1,9 @@
+{
+  "name": "gajo-pedidos",
+  "version": "1.1.0",
+  "description": "Catálogo y preparación de pedidos de Gajo, verdulería a domicilio en Mendoza.",
+  "homepage": "https://www.gajoverduleria.com/docs",
+  "repository": "https://github.com/dev-operar-ai/gajo-agent-skills",
+  "skills": "./skills/",
+  "mcpServers": { "gajo": { "type": "http", "url": "https://www.gajoverduleria.com/mcp" } }
+}
