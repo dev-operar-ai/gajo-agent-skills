@@ -26,11 +26,11 @@ Consultar [skills/gajo-pedidos/SKILL.md](skills/gajo-pedidos/SKILL.md). El catá
 Node.js 22 o superior. No requiere cuenta ni API key:
 
 ```sh
-npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo --help
-npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo catalog --query tomate
-npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo quote --file bolsa.json
-npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo prepare --file pedido.json
-npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo sandbox catalog
+npx --yes --package gajo-agent-cli@1.1.0 gajo --help
+npx --yes --package gajo-agent-cli@1.1.0 gajo catalog --query tomate
+npx --yes --package gajo-agent-cli@1.1.0 gajo quote --file bolsa.json
+npx --yes --package gajo-agent-cli@1.1.0 gajo prepare --file pedido.json
+npx --yes --package gajo-agent-cli@1.1.0 gajo sandbox catalog
 ```
 
 El CLI usa la API oficial y solo prepara borradores: no realiza pagos ni confirma compras. Guardá el JSON de entrega en un archivo privado y no publiques los enlaces de revisión. `--file -` permite leer el JSON desde la entrada estándar. Para probar con un servidor local, se admite `GAJO_API_ORIGIN=http://localhost:puerto`.
