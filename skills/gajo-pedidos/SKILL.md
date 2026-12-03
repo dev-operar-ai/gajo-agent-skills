@@ -1,9 +1,11 @@
 ---
 name: gajo-pedidos
-description: Consultar el catálogo de Gajo y preparar pedidos de verdulería a domicilio en Mendoza cuando el usuario quiera comprar frutas y verduras en las zonas cubiertas.
+description: Use when a customer wants to browse Gajo produce prices or prepare a grocery order for delivery in the covered neighborhoods of Mendoza, Argentina.
 ---
 
 # Pedidos de Gajo
+
+## When to use
 
 Usar esta habilidad cuando el usuario quiera elegir frutas o verduras, calcular un presupuesto o preparar un pedido de Gajo en Mendoza.
 No usarla para afirmar pagos, consultar pedidos ajenos ni ofrecer entregas fuera de cobertura.
@@ -13,10 +15,11 @@ No usarla para afirmar pagos, consultar pedidos ajenos ni ofrecer entregas fuera
 Gajo vende frutas y verduras con entrega en Dalvian, Estancia Romero Day, Mendoza Norte, La Bastilla y la 5ta Sección de la Ciudad de Mendoza, Argentina. Moneda: ARS. Idioma: es-AR.
 
 ## Descubrir y consultar
+- [Sandbox: probar sin compras reales](https://www.gajoverduleria.com/sandbox)
 - [Gajo API docs](https://www.gajoverduleria.com/docs)
 - [Servidor MCP de Gajo](https://www.gajoverduleria.com/mcp.md)
-- [Servidor MCP de documentación](https://www.gajoverduleria.com/docs/mcp)
-- [Repositorio oficial] (https://github.com/dev-operar-ai/gajo-agent-skills)
+- [CLI oficial de Gajo](https://www.gajoverduleria.com/cli)
+- [Repositorio oficial](https://github.com/dev-operar-ai/gajo-agent-skills)
 - [Guía para asistentes](https://www.gajoverduleria.com/agentes)
 - [Contrato OpenAPI 3.1](https://www.gajoverduleria.com/openapi.json)
 - [Catálogo JSON vigente](https://www.gajoverduleria.com/api/agent/v1/catalog)
@@ -39,9 +42,8 @@ Envío: ARS 1800; sin cargo desde ARS 15000 de productos.
 Las consultas y los borradores no escriben pedidos, contactos ni pagos. Reintentar la preparación solo genera otro enlace privado. El checkout conserva su idempotencia propia.
 
 ## Navegadores compatibles
-La tienda expone WebMCP: gajo_catalog, gajo_quote y gajo_prepare_order. Esta última completa y abre el formulario para revisión, sin enviarlo. La API HTTP funciona también sin WebMCP.
+La tienda expone WebMCP: search_gajo_products, get_gajo_product, get_gajo_cart, update_gajo_cart, quote_gajo_order y prepare_gajo_order. Permiten buscar productos, leer detalles y modificar la bolsa visible. prepare_gajo_order completa y abre el formulario para revisión, sin enviarlo. MCP conserva las herramientas gajo_catalog, gajo_quote y gajo_prepare_order. La API HTTP funciona también sin WebMCP.
 
 ## Privacidad y versiones
 Sin cuenta ni API key para catálogo, cotización y borrador. No enviar tokens de Operar ni de Mercado Pago. No guardar ni publicar reviewUrl: contiene un borrador cifrado con datos de entrega. Los datos personales no se guardan en localStorage. El enlace no es una confirmación de compra.
 API versión 1 bajo /api/agent/v1. Política de deprecación y Sunset: https://www.gajoverduleria.com/docs/versiones.md. Los cambios incompatibles requieren una ruta de versión nueva. Precios y fechas se vuelven a validar al pagar.
-

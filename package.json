@@ -1,0 +1,12 @@
+{
+  "name": "gajo-agent-cli",
+  "version": "1.1.0",
+  "description": "CLI de catálogo, cotización y preparación de pedidos de Gajo Verdulería en Mendoza",
+  "type": "module",
+  "bin": {"gajo":"bin/gajo.mjs"},
+  "engines": {"node":">=22"},
+  "homepage":"https://www.gajoverduleria.com/docs",
+  "repository":{"type":"git","url":"https://github.com/dev-operar-ai/gajo-agent-skills.git"},
+  "files":["bin","skills","README.md",".mcp.json"],
+  "license":"MIT"
+}
