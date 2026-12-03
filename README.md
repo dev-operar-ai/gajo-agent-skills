@@ -1,4 +1,6 @@
-# Gajo: pedidos con agentes
+# Gajo Verdulería API documentation and agent tools
+
+Official Gajo Verdulería API documentation, CLI and MCP connectors for grocery orders in the covered neighborhoods of Mendoza, Argentina. Public catalog, quotes and draft preparation need no account or API key; the customer reviews the order and pays in Mercado Pago.
 
 Instrucciones públicas para consultar frutas y verduras y preparar una bolsa de Gajo en Mendoza. Este repositorio contiene documentación; el código privado de la tienda permanece separado.
 
@@ -34,3 +36,10 @@ npx --package github:dev-operar-ai/gajo-agent-skills#v1.1.0 gajo sandbox catalog
 El CLI usa la API oficial y solo prepara borradores: no realiza pagos ni confirma compras. Guardá el JSON de entrega en un archivo privado y no publiques los enlaces de revisión. `--file -` permite leer el JSON desde la entrada estándar. Para probar con un servidor local, se admite `GAJO_API_ORIGIN=http://localhost:puerto`.
 
 Los dos servidores están publicados en el registro oficial MCP como `io.github.dev-operar-ai/gajo` e `io.github.dev-operar-ai/gajo-docs`.
+
+
+## Verified MCP publisher
+
+The primary domain-verified MCP Registry records are `com.gajoverduleria.www/pedidos` and `com.gajoverduleria.www/docs`, version 1.2.0. The earlier GitHub-verified entries remain available.
+
+Private order-status access is optional and uses a customer-approved, 15-minute OAuth PKCE grant. See https://www.gajoverduleria.com/auth.md. The public MCP tools never require that token and must never receive it as a tool argument.
